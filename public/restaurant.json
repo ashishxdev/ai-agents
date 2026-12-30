@@ -1,0 +1,20 @@
+{
+  "name": "Wah Bhai Wah Restaurant",
+  "description": "A restaurant serving a variety of Indian vegetarian and non-vegetarian dishes, snacks, rolls, and beverages.",
+  "cuisine": ["North Indian", "South Indian", "Indian Street Food"],
+  "currency": "INR",
+  "currencyUnit": "paise",
+  "contact": {
+    "phone": 123456789,
+    "email": "wahbhaiwah@gmail.com"
+  },
+  "address": {
+    "street": "Rohini",
+    "city": "Delhi",
+    "state": "Delhi",
+    "country": "India",
+    "postalCode": 110085
+  },
+  "openingHours": "10 AM - 10 PM",
+  "services": ["Dine-in", "Takeaway"]
+}

@@ -6,7 +6,7 @@ const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
 });
 
-const config = {    
+const config = {
     model: "gemini-3.5-flash-lite",
     config: {
         systemInstruction:
@@ -53,6 +53,8 @@ const response = await ai.models.generateContent({
 console.log("First LLM Call Successfull");
 
 const toolcall = response.candidates?.[0]?.content?.parts?.[0]?.functionCall;
+// console.log("Function Call:", toolcall);
+// console.log("Call ID:", toolcall.id);
 
 if (!toolcall) {
     console.log("No tool call required...")
@@ -65,6 +67,7 @@ if (!toolcall) {
         parts: [
             {
                 functionResponse: {
+                    id: toolcall.id,
                     name: toolcall.name,
                     response: { result: menu }, // menu data from tool call
                 },
