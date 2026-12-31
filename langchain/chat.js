@@ -1,4 +1,5 @@
-import { model } from "./model.js";
+import { modelTools } from "./model.js";
+import { runTool } from "./runTool.js";
 
 const question = process.argv[2] ?? "What is the price of malai chaap?";
 
@@ -31,8 +32,17 @@ const message = [
     }
 ]
 
-// Tools
-// Call our LLM
+const response = await modelTools.invoke(message);
+const calls = response.tool_calls;
 
-const response = await model.invoke(message);
-console.log("\nLLM Response:", response.content)
+if (calls.length === 0) {
+    console.log("No Tools Required...")
+    console.log("\nLLM Response:", response.content)
+} else {
+    console.log("\Tools Required:", calls)
+
+    const toolResult = await runTool(calls[0]);
+
+    const finalResponse = await modelTools.invoke([...message, response, toolResult]);
+    console.log("\nFinal LLM Response:" + finalResponse.content);
+}
